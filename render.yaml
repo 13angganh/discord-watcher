@@ -1,0 +1,15 @@
+services:
+  - type: worker
+    name: discord-watcher
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WATCH_CHAT
+        sync: false
+      - key: NOTIFY_CHAT
+        sync: false
+      - key: POLL_INTERVAL
+        value: "2"
